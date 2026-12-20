@@ -1,0 +1,178 @@
+ScreenManager:
+    MainMenuScreen:
+        name: 'mainmenu'
+
+    LoginScreen:
+        name: 'login'
+
+    RegisterScreen:
+        name: 'register'
+
+    FactoryMenuScreen:
+        name: 'factory'
+
+
+<FormLayout@BoxLayout>:
+    orientation: 'vertical'
+    size_hint: None, None
+    form_width: 340
+    form_height: 290
+    scale_factor: 1
+    width: min(dp(self.form_width) * self.scale_factor, max(0, self.parent.width - dp(32))) if self.parent else dp(self.form_width)
+    height: min(dp(self.form_height) * self.scale_factor, max(0, self.parent.height - dp(8))) if self.parent else dp(self.form_height)
+    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+    spacing: dp(8) * self.scale_factor
+
+<MainMenuScreen,LoginScreen,RegisterScreen,FactoryMenuScreen>:
+    ui_scale: max(1, min(0.7 + self.width / dp(1200), self.height / dp(306)))
+    canvas.before:
+        Color:
+            rgba: 0.15, 0.17, 0.19, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<LoginScreen>:
+    FormLayout:
+        scale_factor: root.ui_scale
+        Label:
+            text: 'Авторизация'
+            font_size: sp(24) * root.ui_scale
+            bold: True
+
+        TextInput:
+            font_size: sp(15) * root.ui_scale
+            id: login_input
+            hint_text: 'Логин'
+            multiline: False
+            padding: dp(10) * root.ui_scale, max(0, (self.height - self.line_height) / 2)
+
+        TextInput:
+            font_size: sp(15) * root.ui_scale
+            id: password_input
+            hint_text: 'Пароль'
+            multiline: False
+            password: True
+            padding: dp(10) * root.ui_scale, max(0, (self.height - self.line_height) / 2)
+
+        Button:
+            font_size: sp(15) * root.ui_scale
+            text: 'Войти'
+            background_normal: ''
+            background_color: 0.16, 0.43, 0.37, 1
+            on_release: root.login_user()
+
+        Button:
+            font_size: sp(15) * root.ui_scale
+            text: 'Назад'
+            on_release: root.manager.current = 'mainmenu'
+
+        Label:
+            id: message
+            font_size: sp(14) * root.ui_scale
+            color: 1, 0.76, 0.70, 1
+            size_hint_y: 0.65
+
+<RegisterScreen>:
+    FormLayout:
+        scale_factor: root.ui_scale
+        Label:
+            text: 'Регистрация'
+            font_size: sp(24) * root.ui_scale
+            bold: True
+
+        TextInput:
+            font_size: sp(15) * root.ui_scale
+            id: reg_login
+            hint_text: 'Логин'
+            multiline: False
+            padding: dp(10) * root.ui_scale, max(0, (self.height - self.line_height) / 2)
+
+        TextInput:
+            font_size: sp(15) * root.ui_scale
+            id: reg_password
+            hint_text: 'Пароль'
+            multiline: False
+            password: True
+            padding: dp(10) * root.ui_scale, max(0, (self.height - self.line_height) / 2)
+
+        Button:
+            font_size: sp(15) * root.ui_scale
+            text: 'Зарегистрироваться'
+            background_normal: ''
+            background_color: 0.16, 0.43, 0.37, 1
+            on_release: root.register_user()
+
+        Button:
+            font_size: sp(15) * root.ui_scale
+            text: 'Назад'
+            on_release: root.manager.current = 'mainmenu'
+
+        Label:
+            id: reg_message
+            font_size: sp(14) * root.ui_scale
+            color: 1, 0.76, 0.70, 1
+            size_hint_y: 0.65
+
+<MainMenuScreen>:
+    FormLayout:
+        scale_factor: root.ui_scale
+        form_height: 172
+        Label:
+            text: 'ФАБРИКА ДЕДА МОРОЗА'
+            font_size: sp(24) * root.ui_scale
+            bold: True
+            size_hint_y: 1.4
+        Button:
+            font_size: sp(15) * root.ui_scale
+            text: 'Войти'
+            background_normal: ''
+            background_color: 0.16, 0.43, 0.37, 1
+            on_release: root.manager.current = 'login'
+        Button:
+            font_size: sp(15) * root.ui_scale
+            text: 'Регистрация'
+            on_release: root.manager.current = 'register'
+
+<TaskLabel@Label>:
+    text_size: self.width, None
+    size_hint_y: None
+    height: self.texture_size[1] + dp(6)
+    halign: 'left'
+
+<FactoryMenuScreen>:
+    FormLayout:
+        scale_factor: root.ui_scale
+        form_width: 440
+        form_height: 330
+        ScrollView:
+            do_scroll_x: False
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(8) * root.ui_scale
+                TaskLabel:
+                    text: 'Добро пожаловать на фабрику Деда Мороза!'
+                    bold: True
+                    font_size: sp(24) * root.ui_scale
+                TaskLabel:
+                    text: 'Список заданий'
+                    bold: True
+                    font_size: sp(18) * root.ui_scale
+                TaskLabel:
+                    font_size: sp(15) * root.ui_scale
+                    text: '1. Купить айфон, термос, наложить в подарок и отдать Санте.'
+                TaskLabel:
+                    font_size: sp(15) * root.ui_scale
+                    text: '2. Потаскаться по мусоркам и найти вещи, которые подойдут в подарок.'
+                TaskLabel:
+                    font_size: sp(15) * root.ui_scale
+                    text: 'Выполнить до вчера'
+                    color: 1, 0.76, 0.70, 1
+        Button:
+            font_size: sp(15) * root.ui_scale
+            text: 'Выйти'
+            size_hint_y: None
+            height: dp(44) * root.ui_scale
+            on_release: root.manager.current = 'mainmenu'
