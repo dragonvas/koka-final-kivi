@@ -28,7 +28,7 @@ jobs:
       - name: Pre-install stable Android build-tools
         run: |
           mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools
-          wget -q https://google.com -O cmdline-tools.zip
+          wget dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
           unzip -q cmdline-tools.zip -d ~/.buildozer/android/platform/android-sdk/cmdline-tools
           mv ~/.buildozer/android/platform/android-sdk/cmdline-tools/cmdline-tools ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest
           rm cmdline-tools.zip
