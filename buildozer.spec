@@ -1,6 +1,6 @@
 [app]
 
-title = koka
+title = Фабрика деда мороза
 package.name = kokakoka
 package.domain = org.bicya
 
